@@ -33,7 +33,7 @@ static const bool LDR_BRIGHT_IS_HIGH = false;  // same wiring as demo_ldr.cpp
 static const uint8_t LDR_DARK_ON_PCT = 40;
 static const uint16_t ADC_FULL_SCALE = 4095;
 
-static const uint8_t LED_COUNT = 4;
+static const uint8_t LED_COUNT = 4;  // WS2812B LEDs in the 2x2 matrix
 static const uint8_t LED_MAX_BRIGHTNESS = 80;     // status colours and full ambient
 static const uint8_t LED_MOTION_BRIGHTNESS = 40;  // idle floor while motion is seen
 

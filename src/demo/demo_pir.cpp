@@ -3,7 +3,7 @@
 #include <main.h>
 #include <Adafruit_NeoPixel.h>
 
-static const uint8_t PIR_LED_COUNT = 4;  // number of WS2812B LEDs on the strip
+static const uint8_t PIR_LED_COUNT = 4;  // WS2812B LEDs in the 2x2 matrix
 static const uint8_t PIR_LED_BRIGHTNESS = 80;  // 0..255, caps the strip's output
 static const uint32_t PIR_REFRESH_MS = 250;
 

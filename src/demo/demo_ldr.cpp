@@ -3,7 +3,7 @@
 #include <main.h>
 #include <Adafruit_NeoPixel.h>
 
-#define LDR_LED_COUNT 4  // number of WS2812B LEDs on the strip
+#define LDR_LED_COUNT 4  // WS2812B LEDs in the 2x2 matrix
 
 static const uint32_t LDR_SAMPLE_MS = 200;
 static const uint16_t ADC_FULL_SCALE = 4095;
