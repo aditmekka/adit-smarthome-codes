@@ -19,6 +19,20 @@ const COMMON_IMAGES = [
 
 const APP_ADDRESS = 0x10000;
 
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Starts the new firmware. esptool-js's own hard reset only releases RTS, so
+// it does nothing when RTS is already released (the normal state after a
+// connect) and the chip stays in the ROM loader. This pulses EN (RTS) with
+// GPIO0 (DTR) released, which boots the application.
+export async function resetBoard(transport, sleep = wait) {
+  await transport.setDTR(false);
+  await transport.setRTS(true);
+  await sleep(100);
+  await transport.setRTS(false);
+  await sleep(100);
+}
+
 export function serialSupported() {
   return typeof navigator !== 'undefined' && 'serial' in navigator;
 }
@@ -89,8 +103,9 @@ export async function flashDemo(port, demoId, { onLog, onProgress }) {
     onProgress?.(1);
     log(`Wrote ${done} bytes`);
 
-    await loader.after('hard_reset');
-    log('Board reset.');
+    log('Resetting the board to run the new demo…');
+    await resetBoard(transport);
+    log('Reset sent. The board should now be running the new demo.');
   } finally {
     try {
       await transport.disconnect();

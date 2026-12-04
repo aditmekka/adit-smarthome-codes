@@ -19,9 +19,13 @@ The firmware folder holds `common/bootloader.bin`, `common/partitions.bin`,
 
 `.github/workflows/pages.yml` runs on every push to `main`. It:
 
-1. builds `include/main.h` once per demo with `-DDEMO_ACTIVE=DEMO_<ID>`,
-2. copies the images into `site/firmware/`,
-3. copies this folder into `site/` and deploys it to GitHub Pages.
+1. builds each demo in its own parallel job with `-DDEMO_ACTIVE=DEMO_<ID>`
+   and uploads its images as an artifact,
+2. assembles `site/` from this folder and the images,
+3. deploys `site/` to GitHub Pages.
+
+PlatformIO packages are cached per `platformio.ini`, and build objects are
+cached per demo, so most runs only recompile what changed.
 
 Enable it once in the repository settings: **Settings → Pages → Build and
 deployment → Source: GitHub Actions**. The site is then at
