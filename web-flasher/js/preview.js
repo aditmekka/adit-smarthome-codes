@@ -132,8 +132,17 @@ const PARTS = {
     return {
       node,
       update(frame) {
-        rows[0].textContent = pad(frame.lcd[0]);
-        rows[1].textContent = pad(frame.lcd[1]);
+        // Only a changed row flips, so the animation plays once per new text.
+        [pad(frame.lcd[0]), pad(frame.lcd[1])].forEach((text, i) => {
+          const row = rows[i];
+          if (row.textContent === text) {
+            return;
+          }
+          row.textContent = text;
+          row.classList.remove('flip');
+          void row.offsetWidth;
+          row.classList.add('flip');
+        });
       },
     };
   },
@@ -191,9 +200,13 @@ const PARTS = {
   leds() {
     const node = el('div', 'strip');
     const count = this.count ?? 4;
+    // The LEDs are wired as a square matrix, so lay them out in rows of sqrt(count).
+    node.classList.add('matrix');
+    node.style.setProperty('--cols', String(Math.ceil(Math.sqrt(count))));
     const dots = [];
     for (let i = 0; i < count; i++) {
       const dot = el('span', 'led');
+      dot.style.setProperty('--i', String(i));
       dots.push(dot);
       node.append(dot);
     }
@@ -229,7 +242,7 @@ const PARTS = {
   },
 
   door() {
-    return servo();
+    return slidingDoor();
   },
 
   clothes() {
@@ -279,6 +292,39 @@ function servo() {
   };
 }
 
+// The door is a sliding panel moved by a scotch yoke. The servo turns a crank
+// pin; the pin's sideways travel is cos(angle), so the yoke moves as a cosine of
+// the servo angle. Normalised between the closed and open stops, that gives the
+// panel position.
+const DOOR_CLOSED_DEG = 95;
+const DOOR_OPEN_DEG = 170;
+// The panel is as wide as the doorway, so at full travel it is clipped off the
+// frame and the doorway is clear.
+const DOOR_TRAVEL_PX = 124;
+
+function yokeFraction(angle) {
+  const rad = (deg) => (deg * Math.PI) / 180;
+  const span = Math.cos(rad(DOOR_CLOSED_DEG)) - Math.cos(rad(DOOR_OPEN_DEG));
+  const fraction = (Math.cos(rad(DOOR_CLOSED_DEG)) - Math.cos(rad(angle))) / span;
+  return Math.min(1, Math.max(0, fraction));
+}
+
+function slidingDoor() {
+  const node = el('div', 'door');
+  const opening = el('div', 'door-opening');
+  const panel = el('div', 'door-panel');
+  const label = el('div', 'servo-label');
+  node.append(opening, panel, label);
+  return {
+    node,
+    update(frame, which) {
+      const state = frame[which];
+      panel.style.transform = `translateX(${(yokeFraction(state.angle) * DOOR_TRAVEL_PX).toFixed(1)}px)`;
+      label.textContent = `${state.angle}° ${state.label}`;
+    },
+  };
+}
+
 // Builds the drawn board for one demo. labelFor(part) gives the caption text.
 export class Stage {
   constructor(root, demo, labelFor) {
@@ -286,16 +332,17 @@ export class Stage {
     this.parts = [];
     root.replaceChildren();
 
-    for (const name of demo.parts) {
+    demo.parts.forEach((name, index) => {
       const build = PARTS[name];
       const context = { count: demo.leds };
       const part = build.call(context);
       const isServo = name === 'door' || name === 'clothes';
       const card = el('div', `part part-${name}`);
+      card.style.setProperty('--i', String(index));
       card.append(el('div', 'part-caption', labelFor(name)), part.node);
       root.append(card);
       this.parts.push({ name, update: part.update, isServo });
-    }
+    });
   }
 
   render(frame) {

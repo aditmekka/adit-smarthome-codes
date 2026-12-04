@@ -91,11 +91,20 @@ function renderList() {
 function renderConnections() {
   const body = $('connections');
   body.replaceChildren();
-  for (const row of state.demo.connections) {
+  state.demo.connections.forEach((row, index) => {
     const tr = make('tr');
+    tr.style.setProperty('--i', String(index));
     tr.append(make('td', 'conn-name', pick(row.name)), make('td', 'conn-pins', row.pins));
     body.append(tr);
-  }
+  });
+}
+
+// Restarts a CSS animation by re-adding its class.
+function replayEnter(id) {
+  const node = $(id);
+  node.classList.remove('enter');
+  void node.offsetWidth;
+  node.classList.add('enter');
 }
 
 function renderTime(time) {
@@ -122,6 +131,8 @@ function renderDemo() {
 
   $('demo-title').textContent = `${String(DEMOS.indexOf(demo) + 1).padStart(2, '0')} · ${pick(demo.title)}`;
   $('demo-desc').textContent = pick(demo.desc);
+  replayEnter('demo-title');
+  replayEnter('demo-desc');
 
   state.player?.stop();
   const stage = new Stage($('stage'), demo, (part) => t(`partCaption.${part}`));
