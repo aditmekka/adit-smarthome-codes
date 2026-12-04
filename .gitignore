@@ -55,3 +55,10 @@ desktop.ini
 # leave this machine. Commit a secrets.example.h instead.
 # ---------------------------------------------------------------------------
 include/secrets.h
+
+# ---------------------------------------------------------------------------
+# Web flasher - CI builds firmware into the published site. Local copies in
+# web-flasher/firmware are for testing only.
+# ---------------------------------------------------------------------------
+web-flasher/firmware/
+site/
