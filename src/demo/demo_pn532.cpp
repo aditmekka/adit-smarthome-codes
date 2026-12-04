@@ -24,7 +24,7 @@ static const int DOOR_CLOSED_DEG = 95;
 static const int DOOR_OPEN_DEG = 170;
 static const uint32_t DOOR_OPEN_MS = 3000;
 
-static const uint8_t DOOR_LED_COUNT = 8;  // number of WS2812B LEDs on the status strip
+static const uint8_t DOOR_LED_COUNT = 4;  // WS2812B LEDs in the 2x2 matrix
 static const uint8_t DOOR_LED_BRIGHTNESS = 80;  // 0..255, caps the strip's output
 static const uint32_t PN532_DENY_MS = 1500;
 
