@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo flasher · ESP32</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="badge" aria-hidden="true">ESP32</div>
+      <div>
+        <h1 data-i18n="appName"></h1>
+        <p class="subtitle" id="subtitle"></p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="id">ID</button>
+      </div>
+      <button type="button" id="connect" class="btn primary"></button>
+      <span id="port-status" class="port-status"></span>
+    </div>
+  </header>
+
+  <div id="unsupported" class="notice" hidden></div>
+
+  <main class="layout">
+    <aside class="list-pane">
+      <h2 class="section-title" data-i18n="demos"></h2>
+      <div id="demo-list" class="demo-list"></div>
+    </aside>
+
+    <section class="detail-pane">
+      <h2 id="demo-title" class="detail-title"></h2>
+      <p id="demo-desc" class="detail-desc"></p>
+
+      <div class="preview-box">
+        <div class="preview-head">
+          <span class="section-title" data-i18n="preview"></span>
+          <div class="controls">
+            <button type="button" id="toggle" class="btn small"></button>
+            <button type="button" id="again" class="btn small primary" data-i18n="playAgain"></button>
+            <label class="speed">
+              <span data-i18n="speed"></span>
+              <select id="speed">
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="stage" class="stage"></div>
+        <div class="timeline">
+          <input id="scrub" type="range" min="0" max="1000" value="0" step="10" aria-label="Timeline">
+          <span id="time" class="time"></span>
+        </div>
+        <p class="note" data-i18n="previewNote"></p>
+      </div>
+
+      <h3 class="section-title" data-i18n="connections"></h3>
+      <table class="connections">
+        <tbody id="connections"></tbody>
+      </table>
+
+      <div class="flash-row">
+        <button type="button" id="flash" class="btn flash" data-i18n="flash"></button>
+        <span id="status" class="status" role="status"></span>
+      </div>
+      <div id="progress" class="progress" hidden><div class="progress-fill"></div></div>
+
+      <details class="log">
+        <summary data-i18n="log"></summary>
+        <pre id="log"></pre>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer" data-i18n="footer"></footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

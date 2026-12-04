@@ -1,0 +1,77 @@
+name: Web flasher (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Cache PlatformIO
+        uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: platformio-${{ hashFiles('platformio.ini') }}
+
+      - name: Install PlatformIO
+        run: pip install --upgrade platformio
+
+      - name: Build one firmware image per demo
+        run: |
+          set -euo pipefail
+          mkdir -p site/firmware/common
+
+          # <demo id in web-flasher/js/demos.js>:<DEMO_ACTIVE value in include/main.h>
+          DEMOS="dht:DEMO_DHT ldr:DEMO_LDR pn532:DEMO_PN532 pir:DEMO_PIR rain:DEMO_RAIN smarthome:DEMO_SMARTHOME smarthome_iot:DEMO_SMARTHOME_IOT"
+
+          for pair in $DEMOS; do
+            id="${pair%%:*}"
+            define="${pair##*:}"
+            PLATFORMIO_BUILD_FLAGS="-D DEMO_ACTIVE=${define}" pio run -e esp32doit-devkit-v1
+            cp .pio/build/esp32doit-devkit-v1/firmware.bin "site/firmware/${id}.bin"
+          done
+
+          # These three are identical for every demo, so they are published once.
+          cp .pio/build/esp32doit-devkit-v1/bootloader.bin site/firmware/common/
+          cp .pio/build/esp32doit-devkit-v1/partitions.bin site/firmware/common/
+          cp "$HOME/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin" site/firmware/common/
+
+      - name: Assemble the site
+        run: |
+          set -euo pipefail
+          cp -R web-flasher/. site/
+          test -f site/index.html
+          ls -l site/firmware site/firmware/common
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
