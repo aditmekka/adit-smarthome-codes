@@ -15,8 +15,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  # One job per demo, all running in parallel. Each stages its image and
+  # uploads it as an artifact; the site job collects them.
+  firmware:
+    name: Firmware ${{ matrix.id }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        # id: the firmware file name and the id in web-flasher/js/demos.js
+        # define: the DEMO_ACTIVE value in include/main.h
+        include:
+          - { id: dht, define: DEMO_DHT }
+          - { id: ldr, define: DEMO_LDR }
+          - { id: pn532, define: DEMO_PN532 }
+          - { id: pir, define: DEMO_PIR }
+          - { id: rain, define: DEMO_RAIN }
+          - { id: smarthome, define: DEMO_SMARTHOME }
+          - { id: smarthome_iot, define: DEMO_SMARTHOME_IOT }
     steps:
       - uses: actions/checkout@v4
 
@@ -24,41 +40,69 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Cache PlatformIO
+      # Toolchains and libraries. Keyed on platformio.ini, so they survive
+      # source changes.
+      - name: Cache PlatformIO packages
         uses: actions/cache@v4
         with:
           path: ~/.platformio
-          key: platformio-${{ hashFiles('platformio.ini') }}
+          key: pio-packages-${{ hashFiles('platformio.ini') }}
+
+      # Build objects. Restored from the newest run of this demo, so PlatformIO
+      # only recompiles the files that changed.
+      - name: Cache build objects
+        uses: actions/cache@v4
+        with:
+          path: .pio
+          key: pio-build-${{ matrix.id }}-${{ github.sha }}
+          restore-keys: |
+            pio-build-${{ matrix.id }}-
 
       - name: Install PlatformIO
-        run: pip install --upgrade platformio
+        run: pip install platformio
 
-      - name: Build one firmware image per demo
+      - name: Build
+        run: |
+          PLATFORMIO_BUILD_FLAGS="-D DEMO_ACTIVE=${{ matrix.define }}" pio run -e esp32doit-devkit-v1
+
+      - name: Stage the images
         run: |
           set -euo pipefail
-          mkdir -p site/firmware/common
+          build=.pio/build/esp32doit-devkit-v1
+          mkdir -p staged/firmware/common
+          cp "$build/firmware.bin" "staged/firmware/${{ matrix.id }}.bin"
+          cp "$build/bootloader.bin" "$build/partitions.bin" staged/firmware/common/
+          cp "$HOME/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin" staged/firmware/common/
 
-          # <demo id in web-flasher/js/demos.js>:<DEMO_ACTIVE value in include/main.h>
-          DEMOS="dht:DEMO_DHT ldr:DEMO_LDR pn532:DEMO_PN532 pir:DEMO_PIR rain:DEMO_RAIN smarthome:DEMO_SMARTHOME smarthome_iot:DEMO_SMARTHOME_IOT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-${{ matrix.id }}
+          path: staged
+          retention-days: 1
 
-          for pair in $DEMOS; do
-            id="${pair%%:*}"
-            define="${pair##*:}"
-            PLATFORMIO_BUILD_FLAGS="-D DEMO_ACTIVE=${define}" pio run -e esp32doit-devkit-v1
-            cp .pio/build/esp32doit-devkit-v1/firmware.bin "site/firmware/${id}.bin"
-          done
+  site:
+    name: Assemble site
+    needs: firmware
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
 
-          # These three are identical for every demo, so they are published once.
-          cp .pio/build/esp32doit-devkit-v1/bootloader.bin site/firmware/common/
-          cp .pio/build/esp32doit-devkit-v1/partitions.bin site/firmware/common/
-          cp "$HOME/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin" site/firmware/common/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: firmware-*
+          path: artifacts
 
       - name: Assemble the site
         run: |
           set -euo pipefail
+          mkdir -p site/firmware
           cp -R web-flasher/. site/
+          for dir in artifacts/firmware-*; do
+            cp -R "$dir"/firmware/. site/firmware/
+          done
           test -f site/index.html
-          ls -l site/firmware site/firmware/common
+          test -f site/firmware/common/boot_app0.bin
+          find site/firmware -type f | sort
 
       - uses: actions/configure-pages@v5
 
@@ -67,7 +111,8 @@ jobs:
           path: site
 
   deploy:
-    needs: build
+    name: Deploy to GitHub Pages
+    needs: site
     runs-on: ubuntu-latest
     environment:
       name: github-pages
