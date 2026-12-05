@@ -45,7 +45,7 @@ export const DEMOS = [
     leds: 4,
     connections: [
       { name: { en: 'LDR', id: 'LDR' }, pins: 'GPIO34' },
-      { name: { en: 'WS2812B matrix (2x2, 4 LEDs)', id: 'Matriks WS2812B (2x2, 4 LED)' }, pins: 'GPIO13' },
+      { name: { en: 'WS2812B matrix (2x2, 4 LEDs)', id: 'WS2812B matrix (2x2, 4 LEDs)' }, pins: 'GPIO13' },
       { name: { en: 'LCD 1602 (I2C)', id: 'LCD 1602 (I2C)' }, pins: 'GPIO21, GPIO22' },
     ],
     scenario: {
@@ -68,10 +68,10 @@ export const DEMOS = [
     parts: ['lcd', 'tag', 'door', 'leds', 'buzzer'],
     leds: 4,
     connections: [
-      { name: { en: 'PN532 NFC (I2C)', id: 'NFC PN532 (I2C)' }, pins: 'GPIO21, GPIO22' },
+      { name: { en: 'PN532 NFC (I2C)', id: 'PN532 NFC (I2C)' }, pins: 'GPIO21, GPIO22' },
       { name: { en: 'Door servo', id: 'Servo pintu' }, pins: 'GPIO15' },
-      { name: { en: 'WS2812B matrix (2x2, 4 LEDs)', id: 'Matriks WS2812B (2x2, 4 LED)' }, pins: 'GPIO13' },
-      { name: { en: 'Buzzer (active low)', id: 'Buzzer (aktif rendah)' }, pins: 'GPIO27' },
+      { name: { en: 'WS2812B matrix (2x2, 4 LEDs)', id: 'WS2812B matrix (2x2, 4 LEDs)' }, pins: 'GPIO13' },
+      { name: { en: 'Buzzer (active low)', id: 'Buzzer (active low)' }, pins: 'GPIO27' },
       { name: { en: 'LCD 1602 (I2C)', id: 'LCD 1602 (I2C)' }, pins: 'GPIO21, GPIO22' },
     ],
     scenario: {
@@ -97,8 +97,8 @@ export const DEMOS = [
     leds: 4,
     connections: [
       { name: { en: 'SR602 PIR', id: 'SR602 PIR' }, pins: 'GPIO14' },
-      { name: { en: 'WS2812B matrix (2x2, 4 LEDs)', id: 'Matriks WS2812B (2x2, 4 LED)' }, pins: 'GPIO13' },
-      { name: { en: 'Buzzer (active low)', id: 'Buzzer (aktif rendah)' }, pins: 'GPIO27' },
+      { name: { en: 'WS2812B matrix (2x2, 4 LEDs)', id: 'WS2812B matrix (2x2, 4 LEDs)' }, pins: 'GPIO13' },
+      { name: { en: 'Buzzer (active low)', id: 'Buzzer (active low)' }, pins: 'GPIO27' },
       { name: { en: 'LCD 1602 (I2C)', id: 'LCD 1602 (I2C)' }, pins: 'GPIO21, GPIO22' },
     ],
     scenario: {
@@ -125,7 +125,7 @@ export const DEMOS = [
     connections: [
       { name: { en: 'Rain sensor', id: 'Sensor hujan' }, pins: 'GPIO35' },
       { name: { en: 'Clothes servo', id: 'Servo jemuran' }, pins: 'GPIO2' },
-      { name: { en: 'Buzzer (active low)', id: 'Buzzer (aktif rendah)' }, pins: 'GPIO27' },
+      { name: { en: 'Buzzer (active low)', id: 'Buzzer (active low)' }, pins: 'GPIO27' },
       { name: { en: 'LCD 1602 (I2C)', id: 'LCD 1602 (I2C)' }, pins: 'GPIO21, GPIO22' },
     ],
     scenario: {
@@ -154,10 +154,10 @@ export const DEMOS = [
       { name: { en: 'Rain sensor', id: 'Sensor hujan' }, pins: 'GPIO35' },
       { name: { en: 'Door servo', id: 'Servo pintu' }, pins: 'GPIO15' },
       { name: { en: 'Clothes servo', id: 'Servo jemuran' }, pins: 'GPIO2' },
-      { name: { en: 'WS2812B matrix (2x2, 4 LEDs)', id: 'Matriks WS2812B (2x2, 4 LED)' }, pins: 'GPIO13' },
+      { name: { en: 'WS2812B matrix (2x2, 4 LEDs)', id: 'WS2812B matrix (2x2, 4 LEDs)' }, pins: 'GPIO13' },
       { name: { en: 'SR602 PIR', id: 'SR602 PIR' }, pins: 'GPIO14' },
-      { name: { en: 'Buzzer (active low)', id: 'Buzzer (aktif rendah)' }, pins: 'GPIO27' },
-      { name: { en: 'NFC PN532 + LCD (I2C)', id: 'NFC PN532 + LCD (I2C)' }, pins: 'GPIO21, GPIO22' },
+      { name: { en: 'Buzzer (active low)', id: 'Buzzer (active low)' }, pins: 'GPIO27' },
+      { name: { en: 'PN532 NFC + LCD (I2C)', id: 'PN532 NFC + LCD (I2C)' }, pins: 'GPIO21, GPIO22' },
     ],
     scenario: {
       duration: 15000,
@@ -199,11 +199,11 @@ export const DEMOS = [
       { name: { en: 'Rain sensor', id: 'Sensor hujan' }, pins: 'GPIO35' },
       { name: { en: 'Door servo', id: 'Servo pintu' }, pins: 'GPIO15' },
       { name: { en: 'Clothes servo', id: 'Servo jemuran' }, pins: 'GPIO2' },
-      { name: { en: 'WS2812B matrix (2x2, 4 LEDs)', id: 'Matriks WS2812B (2x2, 4 LED)' }, pins: 'GPIO13' },
+      { name: { en: 'WS2812B matrix (2x2, 4 LEDs)', id: 'WS2812B matrix (2x2, 4 LEDs)' }, pins: 'GPIO13' },
       { name: { en: 'SR602 PIR', id: 'SR602 PIR' }, pins: 'GPIO14' },
-      { name: { en: 'Buzzer (active low)', id: 'Buzzer (aktif rendah)' }, pins: 'GPIO27' },
-      { name: { en: 'NFC PN532 + LCD (I2C)', id: 'NFC PN532 + LCD (I2C)' }, pins: 'GPIO21, GPIO22' },
-      { name: { en: 'Wi-Fi access point', id: 'Access point Wi-Fi' }, pins: 'SMART-HOME, 192.168.4.1' },
+      { name: { en: 'Buzzer (active low)', id: 'Buzzer (active low)' }, pins: 'GPIO27' },
+      { name: { en: 'PN532 NFC + LCD (I2C)', id: 'PN532 NFC + LCD (I2C)' }, pins: 'GPIO21, GPIO22' },
+      { name: { en: 'Wi-Fi access point', id: 'Wi-Fi access point' }, pins: 'SMART-HOME, 192.168.4.1' },
     ],
     scenario: {
       duration: 18000,
