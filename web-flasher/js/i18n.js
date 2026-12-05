@@ -1,6 +1,7 @@
 // i18n.js - interface strings. English is the default; Indonesian (id) is the
-// second language. The choice is remembered in localStorage.
-// LCD text in the preview is firmware output and stays English in both.
+// second language. The choice is remembered in localStorage. Product names and
+// hardware terms stay in English in both tables. LCD text in the preview is
+// firmware output and stays English too.
 
 const STRINGS = {
   en: {
@@ -45,7 +46,8 @@ const STRINGS = {
     },
   },
   id: {
-    appName: 'Pengunggah demo',
+    // Product name, not translated.
+    appName: 'Demo flasher',
     subtitle: '{n} demo dengan firmware',
     connectBoard: 'Hubungkan board',
     changeBoard: 'Ganti board',
@@ -77,7 +79,7 @@ const STRINGS = {
       dht: 'DHT11',
       light: 'LDR',
       leds: 'WS2812B',
-      tag: 'Tag NFC',
+      tag: 'NFC tag',
       door: 'Pintu geser',
       clothes: 'Servo jemuran',
       rain: 'Sensor hujan',
