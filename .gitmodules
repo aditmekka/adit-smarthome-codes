@@ -1,0 +1,21 @@
+[submodule "arduino-sketch/libraries/LiquidCrystal_I2C"]
+	path = arduino-sketch/libraries/LiquidCrystal_I2C
+	url = https://github.com/marcoschwartz/LiquidCrystal_I2C.git
+[submodule "arduino-sketch/libraries/DHT_sensor_library"]
+	path = arduino-sketch/libraries/DHT_sensor_library
+	url = https://github.com/adafruit/DHT-sensor-library.git
+[submodule "arduino-sketch/libraries/Adafruit_Sensor"]
+	path = arduino-sketch/libraries/Adafruit_Sensor
+	url = https://github.com/adafruit/Adafruit_Sensor.git
+[submodule "arduino-sketch/libraries/Adafruit_NeoPixel"]
+	path = arduino-sketch/libraries/Adafruit_NeoPixel
+	url = https://github.com/adafruit/Adafruit_NeoPixel.git
+[submodule "arduino-sketch/libraries/Adafruit_PN532"]
+	path = arduino-sketch/libraries/Adafruit_PN532
+	url = https://github.com/adafruit/Adafruit-PN532.git
+[submodule "arduino-sketch/libraries/Adafruit_BusIO"]
+	path = arduino-sketch/libraries/Adafruit_BusIO
+	url = https://github.com/adafruit/Adafruit_BusIO.git
+[submodule "arduino-sketch/libraries/ESP32Servo"]
+	path = arduino-sketch/libraries/ESP32Servo
+	url = https://github.com/madhephaestus/ESP32Servo.git

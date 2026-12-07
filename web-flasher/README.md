@@ -55,6 +55,8 @@ Open `http://localhost:8000` in Chrome or Edge.
 2. Add the id to the `DEMOS` list in `.github/workflows/pages.yml`.
 3. Add an entry to `js/demos.js` with its text (EN and ID), pins, connections
    and scenario. Keep the scenario in line with the firmware.
+4. Add the demo to `arduino-sketch/sync.py` and run
+   `python arduino-sketch/sync.py`, so the Arduino IDE mirror stays in step.
 
 ## Notes
 
