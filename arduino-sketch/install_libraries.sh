@@ -2,8 +2,7 @@
 # install_libraries.sh - link the bundled Arduino libraries into the
 # Arduino IDE sketchbook. macOS and Linux; no Python or other runtime needed.
 #
-#   git submodule update --init --recursive
-#   sh arduino-sketch/install_libraries.sh
+#   sh install_libraries.sh
 #
 # Options:
 #   --sketchbook PATH   Arduino sketchbook folder (default: auto-detect)
@@ -72,8 +71,8 @@ if [ "$count" -eq 0 ]; then
     exit 1
 fi
 if [ -n "$missing" ]; then
-    echo "Library submodules are not checked out:$missing" >&2
-    echo "Run: git submodule update --init --recursive" >&2
+    echo "The libraries folder is incomplete:$missing" >&2
+    echo "Copy the complete libraries folder next to this script." >&2
     exit 1
 fi
 
@@ -202,4 +201,4 @@ for dir in "$LIB_SRC"/*; do
         install_one "$dir"
     fi
 done
-printf '\nRestart the Arduino IDE, then open a sketch from arduino-sketch/.\n'
+printf '\nRestart the Arduino IDE, then open a sketch.\n'
