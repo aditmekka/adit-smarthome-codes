@@ -2,7 +2,6 @@
 rem install_libraries.cmd - link the bundled Arduino libraries into the
 rem Arduino IDE sketchbook. Windows only; no Python or other runtime needed.
 rem
-rem   git submodule update --init --recursive
 rem   install_libraries.cmd
 rem
 rem Options:
@@ -87,8 +86,8 @@ if %COUNT%==0 (
     goto fail
 )
 if defined MISSING (
-    echo Library submodules are not checked out:!MISSING!
-    echo Run: git submodule update --init --recursive
+    echo The libraries folder is incomplete:!MISSING!
+    echo Copy the complete libraries folder next to this script.
     goto fail
 )
 
@@ -126,7 +125,7 @@ if /i "%MODE%"=="remove" (
 if "%DRYRUN%"=="0" if not exist "%DEST%" mkdir "%DEST%"
 for /d %%D in ("%LIB_SRC%\*") do call :install_one "%%~fD" "%%~nxD"
 echo.
-echo Restart the Arduino IDE, then open a sketch from arduino-sketch.
+echo Restart the Arduino IDE, then open a sketch.
 goto done
 
 

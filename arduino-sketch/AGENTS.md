@@ -1,5 +1,8 @@
 # AGENTS.md - keeping arduino-sketch in sync
 
+> Maintainer notes for the source repository. If you received this folder as
+> a standalone package, read INSTALL-LIBRARIES.txt instead.
+
 `arduino-sketch/` is a generated Arduino IDE mirror of `src/demo`.
 `src/demo` and `include/pins.h` are the source of truth. Never fix a demo in
 `arduino-sketch/`: change the project source, then regenerate.
